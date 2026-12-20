@@ -1,0 +1,2 @@
+# No project-level CVE exceptions are currently recorded.
+# CVE-2025-47273 was remediated by removing build-only pip from the runtime image.
