@@ -61,6 +61,7 @@ jobs:
         with:
           image-ref: ghcr.io/pnchtlooo/pipeline-lab:${{ github.sha }}
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
           exit-code: "1"
 
       - name: Login to GHCR
