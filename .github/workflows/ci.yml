@@ -31,6 +31,7 @@ jobs:
     needs: lint-test
     runs-on: ubuntu-latest
     outputs:
+      image-digest: ${{ steps.push.outputs.digest }}
       app-version: ${{ github.ref_type == 'tag' && steps.meta.outputs.version || github.sha }}
     steps:
       - uses: actions/checkout@v4
@@ -74,6 +75,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push image
+        id: push
         uses: docker/build-push-action@v6
         with:
           context: app
@@ -96,7 +98,7 @@ jobs:
 
       - name: Pull and run the published image
         env:
-          IMAGE: ghcr.io/pnchtlooo/pipeline-lab:sha-${{ github.sha }}
+          IMAGE: ghcr.io/pnchtlooo/pipeline-lab@${{ needs.docker.outputs.image-digest }}
         run: |
           docker pull "$IMAGE"
           docker run -d --name smoke-app -p 8000:8000 "$IMAGE"
