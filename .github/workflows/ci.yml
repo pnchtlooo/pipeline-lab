@@ -3,6 +3,7 @@ name: ci
 on:
   push:
     branches: [main]
+    packages: write
 
 permissions:
   contents: read
@@ -40,3 +41,20 @@ jobs:
           image-ref: ghcr.io/pnchtlooo/pipeline-lab:${{ github.sha }}
           severity: CRITICAL
           exit-code: "1"
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image
+        uses: docker/build-push-action@v6
+        with:
+          context: app
+          push: true
+          build-args: APP_VERSION=${{ github.sha }}
+          tags: |
+            ghcr.io/pnchtlooo/pipeline-lab:${{ github.sha }}
+            ghcr.io/pnchtlooo/pipeline-lab:latest    
