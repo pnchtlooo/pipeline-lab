@@ -5,7 +5,8 @@ FROM python:3.14-slim
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Upgrade the setuptools bundled in the base image (CVE-2025-47273).
+RUN python -m pip install --no-cache-dir "setuptools>=78.1.1" -r requirements.txt
 
 COPY . .
 
